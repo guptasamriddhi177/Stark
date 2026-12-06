@@ -4,6 +4,8 @@ STARK is my Jarvis-inspired robotics project. Basically, I'm building a whole ha
 
 Not just some random circuit + code combo. The goal is to get the hardware, firmware and interface talking to each other properly.
 
+<img width="720" height="726" alt="4e060343-deb6-473a-8c36-dc89ba4dff4d_thumb" src="https://github.com/user-attachments/assets/4d1d8977-b280-4208-abce-72971239ca6a" />
+
 What's packed into it?
 
 - ESP32: The main controller. Pretty much the brain handling all the hardware operations.
@@ -14,6 +16,8 @@ What's packed into it?
 - Schematics: Circuit planning and GPIO mapping.
 - 3D Enclosure: Custom housing for the electronics.
 - BOM: Complete component list and cost breakdown.
+  
+<img width="720" height="314" alt="b4ec5e60-9a3a-4109-9735-bb1ec2516da4_thumb" src="https://github.com/user-attachments/assets/d6fc7a09-04d1-4405-8318-f57ed54210d8" />
 
 How to build this thing
 
@@ -47,6 +51,9 @@ Connect the interface to Firebase. It should let users send commands, check syst
 
 Get the PCB design ready, assemble the electronics and fit everything into the custom 3D enclosure.
 
+<img width="720" height="540" alt="8e94d75a-1bd4-4019-9867-2a3ba4bbe7fe_thumb" src="https://github.com/user-attachments/assets/4d07fb05-cdf6-4aa8-9073-83618c1af5dd" />
+
+
 06. Testing
 
 Test each module separately first. Fix whatever breaks, check communication and then bring the whole setup together.
@@ -59,11 +66,10 @@ What does each part do on its own?
 - Interface: Lets users interact with the system.
 - Sensors: Collect real-world data.
 - Actuators: Handle physical outputs.
+- 
+<img width="720" height="540" alt="d08d6f74-dd4b-4093-82ef-e97eb494d59f_thumb" src="https://github.com/user-attachments/assets/89f5e91e-110c-45c7-8f62-88a09b68c46e" />
+
 
 The whole point
 
 I wanna build something that actually works beyond a screen. Hardware, software, electronics and firmware all working together.
-
-Lots of coding, wiring, testing, debugging and probably a few WHAT JUST BROKE moments.
-
-One module at a time. STARK's still cooking.
