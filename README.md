@@ -28,14 +28,7 @@ Get the ESP32 and all the required modules ready. Follow the schematics, sort ou
 02. Firmware
 
 Don't throw the entire codebase into one file. Keep it modular.
-
-- "main.cpp" - Main system logic
-- "config.h" - Config stuff
-- "sensor_manager.cpp" - Handles sensor data
-- "actuator_manager.cpp" - Handles outputs
-- "firebase_manager.cpp" - Firebase connection
-- "command_handler.cpp" - Processes commands
-- "communication.cpp" - Handles communication
+Use the one given 
 
 Basically, every module gets its own job. Way easier to debug later.
 
