@@ -1,4 +1,4 @@
-PROJECT STARK
+**PROJECT STARK**
 
 STARK is my Jarvis-inspired robotics project. Basically, I'm building a whole hardware-control system where different modules do their own thing but still work together as one system.
 
@@ -6,7 +6,7 @@ Not just some random circuit + code combo. The goal is to get the hardware, firm
 
 <img width="720" height="726" alt="4e060343-deb6-473a-8c36-dc89ba4dff4d_thumb" src="https://github.com/user-attachments/assets/4d1d8977-b280-4208-abce-72971239ca6a" />
 
-What's packed into it?
+**What's packed into it?**
 
 - ESP32: The main controller. Pretty much the brain handling all the hardware operations.
 - Firmware: The actual logic that makes everything run.
@@ -19,7 +19,7 @@ What's packed into it?
   
 <img width="720" height="314" alt="b4ec5e60-9a3a-4109-9735-bb1ec2516da4_thumb" src="https://github.com/user-attachments/assets/d6fc7a09-04d1-4405-8318-f57ed54210d8" />
 
-How to build this thing
+**How to build this thing**
 
 01. Hardware setup
 
@@ -70,6 +70,29 @@ What does each part do on its own?
 <img width="720" height="540" alt="d08d6f74-dd4b-4093-82ef-e97eb494d59f_thumb" src="https://github.com/user-attachments/assets/89f5e91e-110c-45c7-8f62-88a09b68c46e" />
 
 
-The whole point
+## Bill of Materials (BOM)
+
+| Product | Quantity | Supplier | Price (USD) |
+|---|---:|---|---:|
+| ESP32 DevKitC-32E | 1 | Robu.in | $13.44 |
+| HC-SR04 Ultrasonic Sensor | 2 | Robu.in | $2.00 |
+| PIR Motion Sensor | 1 | Robu.in | $1.50 |
+| BME680 Sensor | 1 | Probots India | $11.89 |
+| 0.96" OLED Display | 1 | Robu.in | $2.50 |
+| INMP441 Microphone | 1 | Amazon India | $4.15 |
+| PAM8403 Amplifier | 1 | Robu.in | $1.50 |
+| 3W Speaker | 1 | Robu.in | $2.00 |
+| Waveshare 7" Touchscreen | 1 | Robocraze | $88.56 |
+| SG90 Servo Motor | 2 | Probots India | $2.83 |
+| Addressable LED Module | 1 | Robu.in | $4.00 |
+| Custom PCB Fabrication | 1 | JLCPCB | $20.00 |
+| Printing Legion Grant | 1 | Printing Legion | +$5.00 |
+
+**Total: $159.37 (₹13,388)**
+
+*Conversion: $1 = ₹84.*
+
+
+**The whole point**
 
 I wanna build something that actually works beyond a screen. Hardware, software, electronics and firmware all working together.
