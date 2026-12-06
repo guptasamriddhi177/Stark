@@ -1,0 +1,35 @@
+Carrier socket,Carrier breakout,Carrier pin,Original DevKit header position,Net,Notes
+J1,J3,1,6,GPIO6,
+J1,J3,2,7,GPIO7,
+J1,J3,3,8,GPIO15,
+J1,J3,4,9,GPIO16,
+J1,J3,5,10,GPIO17,
+J1,J3,6,11,GPIO18,
+J1,J3,7,12,GPIO8,
+J1,J3,8,13,GPIO3,"Logic input only; no safety-rated E-stop function on carrier"
+J1,J3,9,14,GPIO46,"Boot/strapping considerations; check ESP32-S3 documentation"
+J1,J3,10,15,GPIO9,
+J1,J3,11,16,GPIO10,
+J1,J3,12,17,GPIO11,
+J1,J3,13,18,GPIO12,
+J1,J3,14,19,GPIO13,
+J1,J3,15,20,GPIO14,
+J1,J3,16,21,5V,"5 V pass-through from DevKit; low-current logic only; not motor power"
+J1,J3,17,22,GND,"Common ground pass-through"
+J2,J4,1,6,GPIO42,
+J2,J4,2,7,GPIO41,
+J2,J4,3,8,GPIO40,
+J2,J4,4,9,GPIO39,
+J2,J4,5,10,GPIO38,"Drives the DevKit onboard RGB LED"
+J2,J4,6,11,GPIO37*,"Availability depends on module/memory SKU"
+J2,J4,7,12,GPIO36*,"Availability depends on module/memory SKU"
+J2,J4,8,13,GPIO35*,"Availability depends on module/memory SKU"
+J2,J4,9,14,GPIO0,"Boot/strapping considerations; check ESP32-S3 documentation"
+J2,J4,10,15,GPIO45,"Boot/strapping considerations; check ESP32-S3 documentation"
+J2,J4,11,16,GPIO48,
+J2,J4,12,17,GPIO47,
+J2,J4,13,18,GPIO21,
+J2,J4,14,19,GPIO20,"May conflict with native USB use"
+J2,J4,15,20,GPIO19,"May conflict with native USB use"
+J2,J4,16,21,GND,"Common ground pass-through"
+J2,J4,17,22,GND,"Common ground pass-through"
