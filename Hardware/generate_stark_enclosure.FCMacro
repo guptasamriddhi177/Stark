@@ -1,0 +1,210 @@
+# FreeCAD macro for the STARK ESP32-S3 carrier enclosure.
+# Units: millimetres. Run with: xvfb-run -a freecadcmd -c generate_stark_enclosure.FCMacro
+import os
+import traceback
+import FreeCAD as App
+import Part
+import MeshPart
+from FreeCAD import Vector
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+DOC_NAME = "STARK_Electronics_Enclosure"
+
+# Carrier and fitted DevKit assumptions (all dimensions in mm).
+BASE_X0, BASE_X1 = -7.0, 117.0
+BASE_Y0, BASE_Y1 = -24.0, 76.0
+BASE_Z0, BASE_Z1 = -7.0, 17.0
+BASE_WALL = 2.8
+BASE_FLOOR = 2.5
+
+# The lid is a separate cap with 0.35 mm nominal clearance around the tray.
+LID_GAP = 0.35
+LID_WALL = 2.0
+LID_ROOF = 2.4
+LID_BOTTOM = 14.0          # overlaps the tray walls by 3 mm
+LID_TOP = 29.0
+
+# Keepout derived from the official DevKitC-1 v1.1 DXF mapped to the carrier.
+# The official module antenna feature reaches roughly x=45.8..63.8, y=45.7..52.0.
+# Open the case around it with at least ~15 mm lateral/top clearance.
+ANTENNA_X0, ANTENNA_X1 = 30.0, 80.0
+ANTENNA_Y0, ANTENNA_ROOF_Y1 = 29.0, 70.0
+ANTENNA_FLOOR_Y1 = 73.0
+
+# Carrier M3 mounting holes.
+PCB_MOUNTS = [(4.5, 7.5), (104.5, 7.5), (4.5, 40.5), (104.5, 40.5)]
+
+# Separate enclosure-fastener bosses outside the carrier footprint.
+CASE_BOSSES = [(-1.5, -18.5), (111.5, -18.5), (-1.5, 70.5), (111.5, 70.5)]
+
+
+def box(x0, y0, z0, x1, y1, z1):
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, Vector(x0, y0, z0))
+
+
+def cylinder(x, y, z0, z1, radius):
+    return Part.makeCylinder(radius, z1 - z0, Vector(x, y, z0), Vector(0, 0, 1))
+
+
+def add_feature(doc, name, label, shape, color, props):
+    obj = doc.addObject("PartDesign::Feature", name)
+    obj.Label = label
+    obj.Shape = shape
+    if obj.ViewObject:
+        obj.ViewObject.ShapeColor = color
+        obj.ViewObject.LineColor = (0.15, 0.16, 0.18)
+    for prop_name, value, description in props:
+        obj.addProperty("App::PropertyLength", prop_name, "Design dimensions", description)
+        setattr(obj, prop_name, value)
+    return obj
+
+
+def build_base():
+    # Hollow tray: 2.5 mm floor and approximately 2.8 mm side walls.
+    tray = box(BASE_X0, BASE_Y0, BASE_Z0, BASE_X1, BASE_Y1, BASE_Z1)
+    inner_x0, inner_x1 = BASE_X0 + BASE_WALL, BASE_X1 - BASE_WALL
+    inner_y0, inner_y1 = BASE_Y0 + BASE_WALL, BASE_Y1 - BASE_WALL
+    cavity = box(inner_x0, inner_y0, BASE_Z0 + BASE_FLOOR,
+                 inner_x1, inner_y1, BASE_Z1 + 1.0)
+    tray = tray.cut(cavity)
+
+    # Remove the floor beneath the antenna area while retaining the far structural wall.
+    antenna_opening = box(ANTENNA_X0, ANTENNA_Y0, BASE_Z0 - 1.0,
+                          ANTENNA_X1, ANTENNA_FLOOR_Y1, BASE_Z0 + BASE_FLOOR + 0.2)
+    tray = tray.cut(antenna_opening)
+
+    # USB cable aperture in the short wall at the USB end.
+    usb_opening = box(39.0, BASE_Y0 - 0.2, 1.5, 71.0, BASE_Y0 + BASE_WALL + 0.2, 14.6)
+    tray = tray.cut(usb_opening)
+
+    # Carrier supports, from the tray floor to the underside of the 1.6 mm PCB.
+    for x, y in PCB_MOUNTS:
+        boss = cylinder(x, y, BASE_Z0 + BASE_FLOOR - 0.1, -1.6, 3.6)
+        tray = tray.fuse(boss)
+        pilot = cylinder(x, y, BASE_Z0 + BASE_FLOOR - 0.05, -1.45, 1.3)
+        tray = tray.cut(pilot)
+
+    # Four high corner bosses accept M3 self-tapping screws that retain the lid.
+    for x, y in CASE_BOSSES:
+        boss = cylinder(x, y, BASE_Z0 + BASE_FLOOR - 0.1, 16.5, 3.6)
+        tray = tray.fuse(boss)
+        pilot = cylinder(x, y, BASE_Z0 + BASE_FLOOR - 0.05, 16.55, 1.3)
+        tray = tray.cut(pilot)
+
+    tray = tray.removeSplitter()
+    return tray
+
+
+def build_lid():
+    # Open-bottom cap with 2.0 mm walls, 2.4 mm roof and slip-fit clearance.
+    outer_x0, outer_x1 = BASE_X0 - LID_GAP - LID_WALL, BASE_X1 + LID_GAP + LID_WALL
+    outer_y0, outer_y1 = BASE_Y0 - LID_GAP - LID_WALL, BASE_Y1 + LID_GAP + LID_WALL
+    inner_x0, inner_x1 = BASE_X0 - LID_GAP, BASE_X1 + LID_GAP
+    inner_y0, inner_y1 = BASE_Y0 - LID_GAP, BASE_Y1 + LID_GAP
+    roof_under = LID_TOP - LID_ROOF
+
+    cap = box(outer_x0, outer_y0, LID_BOTTOM, outer_x1, outer_y1, LID_TOP)
+    cavity = box(inner_x0, inner_y0, LID_BOTTOM - 1.0, inner_x1, inner_y1, roof_under)
+    cap = cap.cut(cavity)
+
+    # Full-length slots over the two carrier breakout header strips (x=20 and x=90).
+    for x in (20.0, 90.0):
+        slot = box(x - 2.75, 1.0, roof_under - 0.2,
+                   x + 2.75, 46.7, LID_TOP + 0.2)
+        cap = cap.cut(slot)
+
+    # USB-side notch through the lower portion of the cap skirt, aligned with the tray aperture.
+    usb_cap_opening = box(39.0, outer_y0 - 0.2, 13.5, 71.0, inner_y0 + 0.2, 16.2)
+    cap = cap.cut(usb_cap_opening)
+
+    # Antenna-side top opening; keep the last 6 mm of the roof/end structure as a crossbar.
+    antenna_roof_opening = box(ANTENNA_X0, ANTENNA_Y0, roof_under - 0.2,
+                               ANTENNA_X1, ANTENNA_ROOF_Y1, LID_TOP + 0.2)
+    cap = cap.cut(antenna_roof_opening)
+
+    # Lid screw clearance holes and shallow counterbores for four M3 fasteners.
+    for x, y in CASE_BOSSES:
+        through = cylinder(x, y, roof_under - 0.2, LID_TOP + 0.2, 1.7)
+        counterbore = cylinder(x, y, LID_TOP - 1.2, LID_TOP + 0.2, 3.2)
+        cap = cap.cut(through).cut(counterbore)
+
+    return cap.removeSplitter()
+
+
+def main():
+    if App.ActiveDocument:
+        App.closeDocument(App.ActiveDocument.Name)
+    doc = App.newDocument(DOC_NAME)
+
+    base_shape = build_base()
+    lid_shape = build_lid()
+    for name, shape in (("base tray", base_shape), ("top lid", lid_shape)):
+        if shape.isNull() or not shape.isValid() or len(shape.Solids) != 1:
+            raise RuntimeError("{} is invalid or is not a single solid: valid={}, solids={}".format(
+                name, shape.isValid(), len(shape.Solids)))
+
+    base = add_feature(doc, "BaseTray", "Base tray — carrier mounting posts",
+        base_shape, (0.72, 0.75, 0.80), [
+            ("OuterWidth", BASE_X1 - BASE_X0, "Outside width of base tray"),
+            ("OuterLength", BASE_Y1 - BASE_Y0, "Outside length of base tray"),
+            ("WallThickness", BASE_WALL, "Nominal tray wall thickness"),
+            ("FloorThickness", BASE_FLOOR, "Tray floor thickness"),
+            ("BoardSupportHeight", 3.0, "Support height to a 1.6 mm PCB underside at Z=-1.6"),
+        ])
+    lid = add_feature(doc, "TopLid", "Top lid — USB opening, breakout slots, antenna opening",
+        lid_shape, (0.26, 0.48, 0.73), [
+            ("OuterWidth", (BASE_X1 - BASE_X0) + 2 * (LID_GAP + LID_WALL), "Outside width of lid"),
+            ("OuterLength", (BASE_Y1 - BASE_Y0) + 2 * (LID_GAP + LID_WALL), "Outside length of lid"),
+            ("WallThickness", LID_WALL, "Nominal lid wall thickness"),
+            ("RoofThickness", LID_ROOF, "Lid roof thickness"),
+            ("FitClearance", LID_GAP, "Nominal per-side clearance over base tray"),
+        ])
+
+    doc.recompute()
+    doc.Label = "STARK electronics protective enclosure — concept fit"
+
+    # Save editable native source and CAD exports.
+    fcstd_path = os.path.join(OUT, "STARK_Electronics_Enclosure.FCStd")
+    step_path = os.path.join(OUT, "STARK_Electronics_Enclosure.step")
+    lid_step_path = os.path.join(OUT, "STARK_Electronics_Lid.step")
+    base_step_path = os.path.join(OUT, "STARK_Electronics_Base.step")
+    doc.recompute()
+    doc.saveAs(fcstd_path)
+    Part.export([base, lid], step_path)
+    Part.export([lid], lid_step_path)
+    Part.export([base], base_step_path)
+
+    # STL files are separate so the two printable pieces are easy to orient in a slicer.
+    for obj, stem in ((base, "STARK_Electronics_Base"), (lid, "STARK_Electronics_Lid")):
+        mesh = MeshPart.meshFromShape(Shape=obj.Shape, LinearDeflection=0.15,
+                                      AngularDeflection=0.35, Relative=False)
+        mesh.write(os.path.join(OUT, stem + ".stl"))
+
+    report = []
+    report.append("FreeCAD version: {}".format(App.Version()))
+    report.append("Base solids={}, valid={}, volume={:.2f} mm^3, bbox={:.2f} x {:.2f} x {:.2f} mm".format(
+        len(base.Shape.Solids), base.Shape.isValid(), base.Shape.Volume,
+        base.Shape.BoundBox.XLength, base.Shape.BoundBox.YLength, base.Shape.BoundBox.ZLength))
+    report.append("Lid solids={}, valid={}, volume={:.2f} mm^3, bbox={:.2f} x {:.2f} x {:.2f} mm".format(
+        len(lid.Shape.Solids), lid.Shape.isValid(), lid.Shape.Volume,
+        lid.Shape.BoundBox.XLength, lid.Shape.BoundBox.YLength, lid.Shape.BoundBox.ZLength))
+    report.append("Assembly STEP: {}".format(step_path))
+    report.append("Lid STEP: {}".format(lid_step_path))
+    report.append("Base STEP: {}".format(base_step_path))
+    report.append("Native FreeCAD: {}".format(fcstd_path))
+    for name in ("STARK_Electronics_Base.stl", "STARK_Electronics_Lid.stl"):
+        report.append("STL: {}".format(os.path.join(OUT, name)))
+    report_path = os.path.join(OUT, "enclosure-build-report.txt")
+    with open(report_path, "w") as f:
+        f.write("\n".join(report) + "\n")
+    print("\n".join(report))
+
+
+try:
+    main()
+except Exception:
+    err = traceback.format_exc()
+    with open(os.path.join(OUT, "enclosure-build-error.txt"), "w") as f:
+        f.write(err)
+    print(err)
+    raise
