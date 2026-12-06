@@ -1,0 +1,4 @@
+Enclosure images rendered from STARK_Electronics_Enclosure.FCStd.
+PCB images rendered from STARK_DevKitC1_Carrier.step.
+PCB imported object labels: PinHeader_1x17_P254mm_Vertical, PinHeader_1x17_P2.54mm_Vertical, PinHeader_1x17_P254mm_Vertical001, PinHeader_1x17_P2.54mm_Vertical001, PinSocket_1x17_P2.54mm_Vertical, PinSocket_1x17_P2.54mm_Vertical001, PinSocket_1x17_P2.54mm_Vertical002, PinSocket_1x17_P2.54mm_Vertical003, STARK_DevKitC1_Carrier PCB, STARK_DevKitC1_Carrier 1
+Images are CAD renders, not AI-generated product mockups.
