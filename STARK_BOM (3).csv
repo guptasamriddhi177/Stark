@@ -1,0 +1,14 @@
+Product,Quantity,Supplier,Product Link,Why Need It,Price (USD),Price (INR)
+ESP32-DevKitC-32E Development Board,1,Robu.in,https://robu.in/product-category/espressif-dev-boards-and-modules/,"Acts as STARK's dedicated hardware controller. Reads sensors, handles GPIO signals and controls the servo motors while the main interface runs separately.",13.44,1129
+HC-SR04 Ultrasonic Sensor,2,Robu.in,https://robu.in/?s=HC-SR04&post_type=product,Gives STARK distance measurements so it can detect nearby objects and estimate how close they are.,2.0,168
+PIR Motion Sensor HC-SR501,1,Robu.in,https://robu.in/?s=HC-SR501&post_type=product,"Detects movement in the surrounding area, allowing STARK to react to activity instead of constantly treating the room as active.",1.5,126
+BME680 Environmental Sensor Module,1,Probots India,https://probots.co.in/,"Provides temperature, humidity, pressure and gas-resistance readings for environmental monitoring and context-aware responses.",11.89,999
+0.96-inch I2C OLED Display,1,Robu.in,https://robu.in/?s=0.96+OLED+I2C&post_type=product,"Shows quick hardware status, sensor readings and short alerts directly on the device without needing the main screen.",2.5,210
+INMP441 I2S Microphone Module,1,Amazon India,https://www.amazon.in/s?k=INMP441+microphone+module,Captures voice input so STARK can receive spoken commands when voice control is implemented.,4.15,349
+PAM8403 Audio Amplifier Module,1,Robu.in,https://robu.in/?s=PAM8403&post_type=product,Boosts the low-power audio signal so the speaker can play STARK's voice responses and notification sounds at a usable volume.,1.5,126
+3W Speaker,1,Robu.in,https://robu.in/?s=3W+speaker&post_type=product,"Outputs spoken responses, confirmation tones and alerts so STARK can communicate without relying only on the display.",2.0,168
+Waveshare 7-inch Capacitive Touch Display,1,Robocraze,https://robocraze.com/,"Provides STARK's main visual control panel for its interface, settings, system status and touch-based interaction.",88.56,7439
+SG90 9g Micro Servo Motor,2,Probots India,https://probots.co.in/,"Creates controlled small movements for the physical prototype, such as moving a lightweight mechanism or demonstration part.",2.83,238
+Addressable LED Module / Strip,1,Robu.in,https://robu.in/?s=addressable+LED&post_type=product,"Displays clear visual states such as startup, listening, processing, warning and error status.",4.0,336
+Custom PCB fabrication allowance,1,JLCPCB,https://jlcpcb.com/,Organises wiring and provides a stable electronics mounting platform,20.0,1680
+Printing grant from Printing Legion,-1,Printing Legion,https://printinglegion.com/,Supplier grant credit toward printed enclosure parts,5.0,420
